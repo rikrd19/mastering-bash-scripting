@@ -1,25 +1,131 @@
 # Mastering Bash Scripting
 
-PROFESSIONAL TRAINING & PRACTICAL ASSESSMENT
+**PROFESSIONAL TRAINING & PRACTICAL ASSESSMENT**
 
-Professional Automation for DevOps and DevSecOps Engineering
+Professional Automation for DevOps and DevSecOps Engineering.
 
 ## Overview
 
+Mastering Bash Scripting is a practical training repository focused on professional Bash scripting for DevOps, DevSecOps, infrastructure automation, and security engineering.
+
+The course progresses from interpreter fundamentals and shell execution models to defensive automation, testing, operational reliability, and a final engineering capstone.
+
+Each module combines technical explanations, executable laboratories, practical exercises, and evidence-based validation.
+
 ## Learning Objectives
+
+By completing this course, learners will be able to:
+
+- Understand Bash execution, interpreters, processes, and environment inheritance.
+- Build reusable scripts using variables, functions, and positional arguments.
+- Design defensive command-line interfaces.
+- Automate filesystem and operational tasks safely.
+- Handle standard input, standard output, standard error, and exit statuses.
+- Implement idempotent and failure-aware automation.
+- Debug, test, and maintain Bash scripts.
+- Integrate shell automation into DevOps and DevSecOps workflows.
+- Apply secure scripting practices and understand Bash limitations.
 
 ## Curriculum
 
+| Module | Subject | Practical Project | Status |
+|---|---|---|---|
+| 00 | Environment & Prerequisites | Environment Checker | Completed |
+| 01 | Variables, Environment & Process Isolation | Deployment Workspace Initializer | In Progress |
+| 02 | Bash Fundamentals | Workspace Validator | Planned |
+| 03 | Files, Processes & Permissions | File Audit Tool | Planned |
+| 04 | Backup & Recovery Automation | Smart Backup | Planned |
+| 05 | Text Processing & Log Analysis | Log Analyzer | Planned |
+| 06 | Defensive Bash & CLI Design | Professional CLI Tool | Planned |
+| 07 | Testing, Debugging & Code Quality | Automated Test Suite | Planned |
+| 08 | DevOps Tool Integrations | CI Pipeline Runner | Planned |
+| 09 | Operational Automation & Reliability | Operations Task Runner | Planned |
+| 10 | Advanced Bash for DevSecOps | Secure Automation Toolkit | Planned |
+| 11 | Final Capstone | DevOps Automation Toolkit | Planned |
+
 ## Technology Stack
 
-## Hands-on Laboratories
+- GNU Bash 5.x
+- Linux (Ubuntu LTS reference environment)
+- macOS on Apple Silicon (development environment)
+- Git and GitHub
+- Visual Studio Code
+- Command-line development and validation tools
+
+## Learning Methodology
+
+Each laboratory follows a practical engineering workflow:
+
+1. Understand the technical problem.
+2. Explore the relevant Bash behavior.
+3. Implement a practical solution.
+4. Validate successful execution.
+5. Test failure scenarios.
+6. Review the results and document the findings.
+
+The course emphasizes reproducible execution, defensive programming, explicit error handling, and maintainable automation.
 
 ## Final Capstone Project
 
-## Assessment & Certification
+The final project will consolidate the course concepts into a DevOps Automation Toolkit.
+
+It will apply defensive scripting, modular design, error handling, testing, operational reliability, and security controls.
+
+## Assessment
+
+Progress is evaluated through practical implementation and evidence-based validation.
+
+Assessment criteria include:
+
+- Correctness and reliability.
+- Defensive programming.
+- Maintainability and readability.
+- Error handling and exit-status management.
+- Security considerations.
+- Testing and documentation.
+
+Completion of this repository does not itself represent an external professional certification.
 
 ## Repository Structure
 
-## Learning Outcomes
+```text
+mastering-bash-scripting/
+├── .editorconfig
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── CHANGELOG.md
+├── COMMANDS.md
+├── LICENSE
+├── README.md
+├── ROADMAP.md
+├── docs/
+│   └── reference/
+│       └── module-01/
+│           └── legacy-experiments/
+│               └── README.md
+├── environment/
+│   ├── README.md
+│   └── version.md
+└── modules/
+    ├── 00-environment/
+    │   ├── 01-first-script/
+    │   └── labs/
+    ├── 01-variables-environment/
+    │   ├── 01-source-vs-execution/
+    │   ├── 02-script-arguments/
+    │   └── 03-idempotent-automation/
+```
 
-## Author
+The `legacy-experiments` directory preserves historical learning material. It is a reference archive, not the official learning path.
+
+The official modules contain the maintained course laboratories. Historical experiments are retained separately to preserve the original learning process.
+
+## Development Environment
+
+The local development environment and verified tool versions are documented in:
+
+- `environment/README.md`
+- `environment/version.md`
+
+Ubuntu LTS is the Linux reference platform for the course. Platform-specific behavior and Bash compatibility requirements are documented when relevant.
