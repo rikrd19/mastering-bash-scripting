@@ -24,7 +24,7 @@ compatibility, executable resolution, and basic defensive scripting.
 
 ### 1. Bash Version Compatibility
 
-**Script:** `blindaje.sh`
+**Script:** `version-guard.sh`
 
 **Objective:** Verify that a script detects the Bash version and exits when
 the interpreter version is lower than 4.
@@ -42,7 +42,7 @@ the interpreter version is lower than 4.
 
 ### 2. Defensive Execution and Error Handling
 
-**Script:** `test_escudo.sh`
+**Script:** `strict-mode-guard-test.sh`
 
 **Objective:** Demonstrate how strict-mode options affect script execution
 when a command cannot be found.
@@ -89,7 +89,7 @@ Run the scripts from the repository root:
 
 ```bash
 bash modules/00-environment/01-first-script/system-check.sh
-bash modules/00-environment/labs/blindaje.sh
-bash modules/00-environment/labs/test_escudo.sh
+bash modules/00-environment/labs/version-guard.sh
+bash modules/00-environment/labs/strict-mode-guard-test.sh
 bash modules/00-environment/labs/path_resolution_and_interpreter_selection.sh
 ```

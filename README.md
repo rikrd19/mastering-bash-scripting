@@ -100,10 +100,9 @@ mastering-bash-scripting/
 ├── README.md
 ├── ROADMAP.md
 ├── docs/
-│   └── reference/
-│       └── module-01/
-│           └── legacy-experiments/
-│               └── README.md
+│   ├── course-overview.md
+│   ├── learning-path.md
+│   └── safety-rules.md
 ├── environment/
 │   ├── README.md
 │   └── version.md
@@ -111,15 +110,16 @@ mastering-bash-scripting/
     ├── 00-environment/
     │   ├── 01-first-script/
     │   └── labs/
-    ├── 01-variables-environment/
-    │   ├── 01-source-vs-execution/
-    │   ├── 02-script-arguments/
-    │   └── 03-idempotent-automation/
+    └── 01-variables-environment/
+        ├── 01-source-vs-execution/
+        ├── 02-script-arguments/
+        ├── 03-idempotent-automation/
+        ├── 04-variable-scope-and-functions/
+        ├── 05-subshell-and-command-substitution/
+        └── 06-exit-status-and-error-handling/
 ```
 
-The `legacy-experiments` directory preserves historical learning material. It is a reference archive, not the official learning path.
-
-The official modules contain the maintained course laboratories. Historical experiments are retained separately to preserve the original learning process.
+Each laboratory within a module contains its core implementation scripts, step-by-step instructions, and reproducible concept experiments directly in its `experiments/` directory.
 
 ## Development Environment
 
