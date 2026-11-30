@@ -99,10 +99,6 @@ mastering-bash-scripting/
 ├── LICENSE
 ├── README.md
 ├── ROADMAP.md
-├── docs/
-│   ├── course-overview.md
-│   ├── learning-path.md
-│   └── safety-rules.md
 ├── environment/
 │   ├── README.md
 │   └── version.md
