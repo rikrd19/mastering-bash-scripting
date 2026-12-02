@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-/opt/homebrew/bin/bash <<'BASH'
-
 DEPLOY_ENV="production"
 
 RESULT=$(
@@ -11,5 +9,3 @@ RESULT=$(
 DEPLOY_ENV="$RESULT"
 
 printf 'Updated deployment configuration: %s\n' "$DEPLOY_ENV"
-
-BASH

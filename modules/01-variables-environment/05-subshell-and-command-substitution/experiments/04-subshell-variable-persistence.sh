@@ -14,7 +14,7 @@ printf 'Parent value: %s\n' "$DEPLOY_ENV"
 
 BASH
 
-======
+printf '\n===== SUBSHELL VARIABLE PERSISTENCE =====\n'
 
 /opt/homebrew/bin/bash <<'BASH'
 
