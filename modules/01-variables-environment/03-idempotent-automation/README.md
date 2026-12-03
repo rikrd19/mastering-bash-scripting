@@ -59,9 +59,9 @@ This expands into three arguments:
 
 Combined with `-p`, any missing parent directories are created automatically in a single atomic command.
 
-## 3. Production Script: `init-workspace.sh`
+## 3. Production Script: `scripts/init-workspace.sh`
 
-The production script [init-workspace.sh](init-workspace.sh) initializes an application workspace defensively:
+The production script [scripts/init-workspace.sh](scripts/init-workspace.sh) initializes an application workspace defensively:
 
 ```bash
 #!/usr/bin/env bash
@@ -87,10 +87,10 @@ fi
 
 ```bash
 # First run: creates directories
-bash modules/01-variables-environment/03-idempotent-automation/init-workspace.sh /tmp/my-app
+bash modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh /tmp/my-app
 
 # Second run: succeeds idempotently without error
-bash modules/01-variables-environment/03-idempotent-automation/init-workspace.sh /tmp/my-app
+bash modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh /tmp/my-app
 ```
 
 ## Laboratory Structure
@@ -98,7 +98,8 @@ bash modules/01-variables-environment/03-idempotent-automation/init-workspace.sh
 ```text
 03-idempotent-automation/
 ├── README.md
-├── init-workspace.sh
+├── scripts/
+│   └── init-workspace.sh
 └── experiments/
     ├── 01-directory-idempotency-check.sh
     └── 02-non-idempotent-mkdir-failure.sh

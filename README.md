@@ -108,13 +108,30 @@ mastering-bash-scripting/
     │   └── labs/
     └── 01-variables-environment/
         ├── 01-source-vs-execution/
+        │   ├── scripts/
+        │   └── experiments/
         ├── 02-script-arguments/
+        │   ├── scripts/
+        │   └── experiments/
         ├── 03-idempotent-automation/
+        │   ├── README.md
+        │   ├── scripts/
+        │   └── experiments/
         ├── 04-variable-scope-and-functions/
+        │   ├── README.md
+        │   ├── scripts/
+        │   └── experiments/
         └── 05-subshell-and-command-substitution/
+            ├── README.md
+            ├── scripts/
+            └── experiments/
 ```
 
-Each laboratory within a module contains its core implementation scripts, step-by-step instructions, and reproducible concept experiments directly in its `experiments/` directory.
+Each laboratory follows a standardized layout:
+
+- `README.md`: Technical guide, theory, execution examples, and validation checklists.
+- `scripts/`: Core, reusable executable Bash scripts (`.sh`).
+- `experiments/`: Isolated proof-of-concept scripts validating specific shell behaviors.
 
 ## Development Environment
 
