@@ -111,8 +111,7 @@ mastering-bash-scripting/
         ├── 02-script-arguments/
         ├── 03-idempotent-automation/
         ├── 04-variable-scope-and-functions/
-        ├── 05-subshell-and-command-substitution/
-        └── 06-exit-status-and-error-handling/
+        └── 05-subshell-and-command-substitution/
 ```
 
 Each laboratory within a module contains its core implementation scripts, step-by-step instructions, and reproducible concept experiments directly in its `experiments/` directory.

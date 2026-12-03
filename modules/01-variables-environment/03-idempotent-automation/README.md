@@ -100,7 +100,8 @@ bash modules/01-variables-environment/03-idempotent-automation/init-workspace.sh
 ├── README.md
 ├── init-workspace.sh
 └── experiments/
-    └── 01-directory-idempotency-check.sh
+    ├── 01-directory-idempotency-check.sh
+    └── 02-non-idempotent-mkdir-failure.sh
 ```
 
 ## Validation Checklist

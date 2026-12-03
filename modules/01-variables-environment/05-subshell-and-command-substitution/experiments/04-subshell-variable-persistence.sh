@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-/opt/homebrew/bin/bash <<'BASH'
-
 DEPLOY_ENV="production"
 
 RESULT=$(
@@ -12,11 +10,7 @@ RESULT=$(
 printf 'Captured value: %s\n' "$RESULT"
 printf 'Parent value: %s\n' "$DEPLOY_ENV"
 
-BASH
-
-printf '\n===== SUBSHELL VARIABLE PERSISTENCE =====\n'
-
-/opt/homebrew/bin/bash <<'BASH'
+printf '\n===== SUBSHELL VARIABLE PERSISTENCE =====\n'  
 
 DEPLOY_ENV="production"
 
@@ -30,5 +24,4 @@ DEPLOY_ENV=$RESULT
 printf 'Captured value: %s\n' "$RESULT"
 printf 'Parent value: %s\n' "$DEPLOY_ENV"
 
-BASH
 
