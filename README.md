@@ -121,7 +121,11 @@ mastering-bash-scripting/
         │   ├── README.md
         │   ├── scripts/
         │   └── experiments/
-        └── 05-subshell-and-command-substitution/
+        ├── 05-subshell-and-command-substitution/
+        │   ├── README.md
+        │   ├── scripts/
+        │   └── experiments/
+        └── 06-exit-status-and-error-handling/
             ├── README.md
             ├── scripts/
             └── experiments/

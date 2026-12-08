@@ -58,8 +58,8 @@ status 0 under GNU Bash 5.3.20.
 Bash version compatibility:
 
 ```bash
-/opt/homebrew/bin/bash modules/00-environment/labs/blindaje.sh
-/bin/bash modules/00-environment/labs/blindaje.sh
+/opt/homebrew/bin/bash modules/00-environment/labs/version-guard.sh
+/bin/bash modules/00-environment/labs/version-guard.sh
 ```
 
 Observed behavior:
@@ -70,8 +70,8 @@ Observed behavior:
 Defensive execution:
 
 ```bash
-/opt/homebrew/bin/bash -n modules/00-environment/labs/test_escudo.sh
-/opt/homebrew/bin/bash modules/00-environment/labs/test_escudo.sh
+/opt/homebrew/bin/bash -n modules/00-environment/labs/strict-mode-guard-test.sh
+/opt/homebrew/bin/bash modules/00-environment/labs/strict-mode-guard-test.sh
 ```
 
 Observed behavior:
@@ -110,23 +110,23 @@ bash -c 'printf "%s\n" "$DEPLOY_ENV"'
 Source vs. independent execution:
 
 ```bash
-bash modules/01-variables-environment/01-source-vs-execution/deployment-config.sh
+bash modules/01-variables-environment/01-source-vs-execution/scripts/deployment-config.sh
 
-source modules/01-variables-environment/01-source-vs-execution/deployment-config.sh
+source modules/01-variables-environment/01-source-vs-execution/scripts/deployment-config.sh
 
-source modules/01-variables-environment/01-source-vs-execution/deployment-config-export.sh
+source modules/01-variables-environment/01-source-vs-execution/scripts/deployment-config-export.sh
 ```
 
 Script argument validation:
 
 ```bash
-./modules/01-variables-environment/02-script-arguments/deploy.sh production eu-west-1
+./modules/01-variables-environment/02-script-arguments/scripts/deploy.sh production eu-west-1
 
-./modules/01-variables-environment/02-script-arguments/deploy.sh
+./modules/01-variables-environment/02-script-arguments/scripts/deploy.sh
 
-./modules/01-variables-environment/02-script-arguments/deploy.sh testing eu-west-1
+./modules/01-variables-environment/02-script-arguments/scripts/deploy.sh testing eu-west-1
 
-./modules/01-variables-environment/02-script-arguments/deploy.sh production eu-west-1 backup
+./modules/01-variables-environment/02-script-arguments/scripts/deploy.sh production eu-west-1 backup
 ```
 
 Observed behavior:
@@ -169,25 +169,25 @@ printf 'Command status: %s\n' "$COMMAND_STATUS"
 Idempotent workspace initialization:
 
 ```bash
-chmod u+x modules/01-variables-environment/03-idempotent-automation/init-workspace.sh
+chmod u+x modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh
 
-bash -n modules/01-variables-environment/03-idempotent-automation/init-workspace.sh
+bash -n modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh
 
-./modules/01-variables-environment/03-idempotent-automation/init-workspace.sh /tmp/my-app
+./modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh /tmp/my-app
 
 find /tmp/my-app -type d
 
-./modules/01-variables-environment/03-idempotent-automation/init-workspace.sh /tmp/my-app
+./modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh /tmp/my-app
 
-./modules/01-variables-environment/03-idempotent-automation/init-workspace.sh "/tmp/my application"
+./modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh "/tmp/my application"
 
 find "/tmp/my application" -type d
 
-./modules/01-variables-environment/03-idempotent-automation/init-workspace.sh
+./modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh
 
 printf 'Exit status: %s\n' "$?"
 
-./modules/01-variables-environment/03-idempotent-automation/init-workspace.sh /dev/null/my-app
+./modules/01-variables-environment/03-idempotent-automation/scripts/init-workspace.sh /dev/null/my-app
 
 printf 'Exit status: %s\n' "$?"
 ```
@@ -200,6 +200,35 @@ Observed behavior:
 - Missing arguments produced exit status 1.
 - An invalid target under `/dev/null` produced an error and exit status 1.
 - Partial creation was not automatically rolled back.
+
+Exit status and defensive error handling (Laboratory 06):
+
+```bash
+for script in modules/01-variables-environment/06-exit-status-and-error-handling/{scripts,experiments}/*.sh; do
+    bash -n "$script"
+done
+
+bash modules/01-variables-environment/06-exit-status-and-error-handling/experiments/01-exit-status-result-control.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/experiments/02-return-vs-exit-function-control.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/experiments/03-exit-vs-return-definitive-comparison.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/scripts/set-e-abort-on-error.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/scripts/set-u-unbound-variable.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/scripts/pipefail-behavior-test.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/experiments/07-pipefail-failure-detection.sh
+bash modules/01-variables-environment/06-exit-status-and-error-handling/scripts/pipefail-error-suppression-test.sh
+```
+
+Observed behavior:
+
+- All 15 scripts and experiments passed `bash -n` syntax validation.
+- `01-exit-status-result-control.sh` reported exit statuses `0` and `1` via `$?`.
+- `02-return-vs-exit-function-control.sh` terminated the script with exit status `1` after catching a function failure.
+- `03-exit-vs-return-definitive-comparison.sh` showed that `return 1` exited `main` while allowing subsequent top-level commands to inspect `$?` (`1`) and continue (script exit `0`).
+- `set-e-abort-on-error.sh` aborted on the missing directory with exit status `1` before reaching Step 2.
+- `set-u-unbound-variable.sh` aborted with `environment: unbound variable` and exit status `1`.
+- `pipefail-behavior-test.sh` (without `pipefail`) hid the upstream `ls` failure because `cat` succeeded (exit status `0`).
+- `07-pipefail-failure-detection.sh` (with `set -e` and `set -o pipefail`) caught the upstream pipeline failure and aborted with exit status `1`.
+- `pipefail-error-suppression-test.sh` explicitly suppressed the expected pipeline failure via `|| true` and completed with exit status `0`.
 
 ## 2. Reference Commands
 
