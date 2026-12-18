@@ -230,6 +230,37 @@ Observed behavior:
 - `07-pipefail-failure-detection.sh` (with `set -e` and `set -o pipefail`) caught the upstream pipeline failure and aborted with exit status `1`.
 - `pipefail-error-suppression-test.sh` explicitly suppressed the expected pipeline failure via `|| true` and completed with exit status `0`.
 
+Traps, signal handling, and cleanup (Laboratory 07):
+
+```bash
+for script in modules/01-variables-environment/07-trap-and-cleanup/scripts/*.sh; do
+    bash -n "$script"
+done
+
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/01-trap-exit-cleanup.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/02-trap-temp-file-cleanup.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/05-trap-err-error-reporting.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/06-trap-err-and-exit-cleanup.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/07-return-vs-exit-error-handling.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/08-function-error-propagation.sh
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/10-integrated-deployment-validate-cli.sh invalid
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/10-integrated-deployment-validate-cli.sh success
+bash modules/01-variables-environment/07-trap-and-cleanup/scripts/10-integrated-deployment-validate-cli.sh failure
+```
+
+Observed behavior:
+
+- All 10 scripts passed `bash -n` syntax validation.
+- `01-trap-exit-cleanup.sh` and `02-trap-temp-file-cleanup.sh` executed `cleanup` on `EXIT`, removing the `mktemp` file and exiting with status `0`.
+- `05-trap-err-error-reporting.sh` reported exit code `1`, line number `24`, and failed command `false`, exiting with status `1`.
+- `06-trap-err-and-exit-cleanup.sh` triggered `ERR` reporting (line `37`, `false`) followed by `EXIT` cleanup removing the temporary file, exiting with status `1`.
+- `07-return-vs-exit-error-handling.sh` handled the function failure inside `if` and continued execution (exit `0`).
+- `08-function-error-propagation.sh` propagated the failure across `validate_configuration` → `prepare_deployment` → `main`, aborting with exit status `1`.
+- `10-integrated-deployment-validate-cli.sh`:
+  - Invalid or missing arguments exited immediately with status `2` without allocating temporary resources or firing cleanup/error handlers.
+  - `success` completed all 3 steps, executed `EXIT` cleanup, and exited with status `0`.
+  - `failure` fired `ERR` reporting (line `108`, `false`), executed `EXIT` cleanup removing the temporary file, and exited with status `1`.
+
 ## 2. Reference Commands
 
 The following commands are useful during future laboratories. They are

@@ -125,10 +125,13 @@ mastering-bash-scripting/
         │   ├── README.md
         │   ├── scripts/
         │   └── experiments/
-        └── 06-exit-status-and-error-handling/
+        ├── 06-exit-status-and-error-handling/
+        │   ├── README.md
+        │   ├── scripts/
+        │   └── experiments/
+        └── 07-trap-and-cleanup/
             ├── README.md
-            ├── scripts/
-            └── experiments/
+            └── scripts/
 ```
 
 Each laboratory follows a standardized layout:
