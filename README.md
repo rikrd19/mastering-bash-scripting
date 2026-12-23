@@ -92,8 +92,6 @@ Completion of this repository does not itself represent an external professional
 mastering-bash-scripting/
 ├── .editorconfig
 ├── .gitignore
-├── .vscode/
-│   └── settings.json
 ├── COMMANDS.md
 ├── LICENSE
 ├── README.md
@@ -145,7 +143,7 @@ Each laboratory follows a standardized layout:
 
 - `README.md`: Technical guide, theory, execution examples, and validation checklists.
 - `scripts/`: Core, reusable executable Bash scripts (`.sh`).
-- `experiments/`: Isolated proof-of-concept scripts validating specific shell behaviors.
+- `experiments/` *(optional)*: Isolated proof-of-concept scripts validating specific shell behaviors (present only in laboratories that include separate experiments).
 
 ## Development Environment
 

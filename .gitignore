@@ -1,0 +1,23 @@
+# Editor & IDE settings (personal configuration)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary files and generated logs
+*.log
+*.tmp
+*.bak
+tmp/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
