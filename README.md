@@ -31,8 +31,8 @@ By completing this course, learners will be able to:
 | Module | Subject | Practical Project | Status |
 |---|---|---|---|
 | 00 | Environment & Prerequisites | Environment Checker | Completed |
-| 01 | Variables, Environment & Process Isolation | Deployment Workspace Initializer | In Progress |
-| 02 | Bash Fundamentals | Workspace Validator | Planned |
+| 01 | Variables, Environment & Process Isolation | Deployment Workspace Initializer | Completed |
+| 02 | Bash Fundamentals | Workspace Validator | In Progress |
 | 03 | Files, Processes & Permissions | File Audit Tool | Planned |
 | 04 | Backup & Recovery Automation | Smart Backup | Planned |
 | 05 | Text Processing & Log Analysis | Log Analyzer | Planned |
@@ -94,7 +94,6 @@ mastering-bash-scripting/
 ├── .gitignore
 ├── .vscode/
 │   └── settings.json
-├── CHANGELOG.md
 ├── COMMANDS.md
 ├── LICENSE
 ├── README.md
@@ -106,30 +105,38 @@ mastering-bash-scripting/
     ├── 00-environment/
     │   ├── 01-first-script/
     │   └── labs/
-    └── 01-variables-environment/
-        ├── 01-source-vs-execution/
-        │   ├── scripts/
-        │   └── experiments/
-        ├── 02-script-arguments/
-        │   ├── scripts/
-        │   └── experiments/
-        ├── 03-idempotent-automation/
+    ├── 01-variables-environment/
+    │   ├── 01-source-vs-execution/
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   ├── 02-script-arguments/
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   ├── 03-idempotent-automation/
+    │   │   ├── README.md
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   ├── 04-variable-scope-and-functions/
+    │   │   ├── README.md
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   ├── 05-subshell-and-command-substitution/
+    │   │   ├── README.md
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   ├── 06-exit-status-and-error-handling/
+    │   │   ├── README.md
+    │   │   ├── scripts/
+    │   │   └── experiments/
+    │   └── 07-trap-and-cleanup/
+    │       ├── README.md
+    │       └── scripts/
+    └── 02-bash-fundamentals/
+        ├── 01-loops-and-iteration/
         │   ├── README.md
         │   ├── scripts/
         │   └── experiments/
-        ├── 04-variable-scope-and-functions/
-        │   ├── README.md
-        │   ├── scripts/
-        │   └── experiments/
-        ├── 05-subshell-and-command-substitution/
-        │   ├── README.md
-        │   ├── scripts/
-        │   └── experiments/
-        ├── 06-exit-status-and-error-handling/
-        │   ├── README.md
-        │   ├── scripts/
-        │   └── experiments/
-        └── 07-trap-and-cleanup/
+        └── 02-arrays/
             ├── README.md
             └── scripts/
 ```

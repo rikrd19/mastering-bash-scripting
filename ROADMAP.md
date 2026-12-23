@@ -9,8 +9,8 @@ documentation have been reviewed.
 | Module | Subject | Practical Project | Status |
 |---|---|---|---|
 | 00 | Environment & Prerequisites | Environment Checker | Completed |
-| 01 | Variables, Environment & Process Isolation | Deployment Workspace Initializer | In Progress |
-| 02 | Bash Fundamentals | Workspace Validator | Planned |
+| 01 | Variables, Environment & Process Isolation | Deployment Workspace Initializer | Completed |
+| 02 | Bash Fundamentals | Workspace Validator | In Progress |
 | 03 | Files, Processes & Permissions | File Audit Tool | Planned |
 | 04 | Backup & Recovery Automation | Smart Backup | Planned |
 | 05 | Text Processing & Log Analysis | Log Analyzer | Planned |
@@ -42,36 +42,34 @@ Validated topics:
 
 ## Module 01 — Variables, Environment & Process Isolation
 
+**Status: Completed**
+
+Completed laboratories:
+
+- `01-source-vs-execution`: environment inheritance and `source` vs. independent execution.
+- `02-script-arguments`: positional parameters and defensive CLI validation.
+- `03-idempotent-automation`: idempotent workspace initialization (`mkdir -p`) vs. non-idempotent failure.
+- `04-variable-scope-and-functions`: functions, `local`, `readonly`, dynamic scoping, variable shadowing, and explicit parameter passing.
+- `05-subshell-and-command-substitution`: subshells vs. command groups (`$$` vs. `$BASHPID`), `$(...)` vs. backticks, trailing newline stripping, exit status persistence, and `stdout`/`stderr` (`2>&1`) redirection.
+- `06-exit-status-and-error-handling`: `$?`, `return` vs. `exit`, `set -e` exceptions, `set -u`, and `set -o pipefail`.
+- `07-trap-and-cleanup`: `EXIT`, `ERR`, `SIGINT` (`130`), `SIGTERM` (`143`), `mktemp` lifecycle cleanup, `set -Eeuo pipefail`, and fail-fast CLI validation.
+
+## Module 02 — Bash Fundamentals
+
 **Status: In Progress**
 
-Official laboratories currently present:
+Completed laboratories:
 
-- Source vs. independent execution.
-- Script arguments and defensive CLI validation.
-- Idempotent workspace initialization.
-
-Historical experiments preserved for consultation:
-
-- Variables and environment inheritance.
-- Source and independent process execution.
-- Script arguments and parameters.
-- Local variables, readonly variables, and dynamic scoping.
-- Subshells and command substitution.
-- Exit statuses, error handling, and idempotency.
+- `01-loops-and-iteration`: `for`, C-style `for ((...))`, `while`, `until`, bounded polling, `break`/`continue`/`break 2`, safe globbing (`nullglob`, `dotglob`), and symlink-aware directory inspection.
+- `02-arrays`: indexed arrays, element operations (`+=`, mutation, quoted `unset`), sparse array index iteration (`"${!ARRAY[@]}"`), and associative arrays (`declare -A`, GNU Bash 4+).
 
 Remaining work:
 
-- Review and integrate the historical concepts into the official learning sequence.
-- Develop and validate the official laboratories for variable scope and function behavior.
-- Develop and validate the official laboratories for subshells and command substitution.
-- Develop and validate the official laboratories for exit statuses and error handling.
-- Synchronize module documentation and command records.
-- Complete the module assessment.
+- Expand remaining Module 02 control structures and parameter expansion topics.
+- Build and validate the Module 02 practical project (Workspace Validator).
+- Complete final Module 02 assessment and documentation sync.
 
-## Modules 02–11 — Planned Development
-
-### Module 02 — Bash Fundamentals
-Develop the practical foundations of Bash syntax, conditions, loops, functions, and control structures.
+## Modules 03–11 — Planned Development
 
 ### Module 03 — Files, Processes & Permissions
 Develop automation for filesystem operations, process inspection, and permission management.
@@ -117,8 +115,7 @@ A module can be marked **Completed** only when:
 
 - Follow the curriculum sequentially.
 - Prefer practical exercises over disconnected theoretical explanations.
-- Preserve historical experiments as reference material.
-- Keep official laboratories separate from historical material.
+- Keep all scripts, experiments, and documentation inside their corresponding official laboratories.
 - Record only execution results supported by actual validation.
 - Avoid marking incomplete work as completed.
 - Maintain consistent naming, documentation, and Git commit practices.

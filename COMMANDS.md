@@ -261,6 +261,58 @@ Observed behavior:
   - `success` completed all 3 steps, executed `EXIT` cleanup, and exited with status `0`.
   - `failure` fired `ERR` reporting (line `108`, `false`), executed `EXIT` cleanup removing the temporary file, and exited with status `1`.
 
+### 1.4 Module 02 — Bash Fundamentals
+
+Loops and iteration (Laboratory 01):
+
+```bash
+for script in modules/02-bash-fundamentals/01-loops-and-iteration/{scripts,experiments}/*.sh; do
+    /opt/homebrew/bin/bash -n "$script"
+done
+
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/experiments/01-iterate-array.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/experiments/02-iterate-script-arguments.sh payment-api user-service
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/experiments/03-iterate-numeric-range.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/01-basic-for-loop.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/02-counted-for-loop.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/03-basic-while-loop.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/06-break-and-continue.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/07-nested-loops.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/08-break-nested-loops.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/09-file-iteration.sh modules/02-bash-fundamentals/02-arrays/scripts
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/01-loops-and-iteration/scripts/10-file-types-and-symlinks.sh modules/02-bash-fundamentals/01-loops-and-iteration
+```
+
+Observed behavior:
+
+- All 14 scripts and experiments passed `bash -n` syntax validation under GNU Bash 5.3.20.
+- `01-basic-for-loop.sh`, `02-counted-for-loop.sh`, and `03-basic-while-loop.sh` completed all iterations with exit status `0`.
+- `06-break-and-continue.sh` skipped attempt `3` and terminated at attempt `6` (exit `0`).
+- `07-nested-loops.sh` printed the full 3×2 environment/application matrix; `08-break-nested-loops.sh` exited both loops immediately on `user-service` via `break 2`.
+- `09-file-iteration.sh` listed only regular files using `shopt -s nullglob dotglob`; `10-file-types-and-symlinks.sh` classified directory entries cleanly (checking `-L` before `-f` and `-d`).
+
+Arrays — indexed, sparse, and associative (Laboratory 02):
+
+```bash
+for script in modules/02-bash-fundamentals/02-arrays/scripts/*.sh; do
+    /opt/homebrew/bin/bash -n "$script"
+done
+
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/01-indexed-arrays.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/02-array-operations.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/03-sparse-arrays.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/04-associative-arrays.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/05-associative-array-iteration.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/06-associative-array-operations.sh
+```
+
+Observed behavior:
+
+- All 6 scripts passed `bash -n` and executed with exit status `0` under GNU Bash 5.3.20.
+- `01-indexed-arrays.sh` and `02-array-operations.sh` validated indexing, append (`+=`), update, and multi-index `unset` (final count `1`).
+- `03-sparse-arrays.sh` confirmed `unset 'APPLICATIONS[1]'` preserved remaining indexes `0 2 3` without re-indexing (`"${!APPLICATIONS[@]}"` and `"${!APPLICATIONS[*]}"`).
+- `04-associative-arrays.sh`, `05-associative-array-iteration.sh`, and `06-associative-array-operations.sh` validated `declare -A` creation, key iteration, entry updates, additions (`REPLICAS`), and key deletion (`REGION`).
+
 ## 2. Reference Commands
 
 The following commands are useful during future laboratories. They are
