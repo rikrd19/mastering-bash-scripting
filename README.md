@@ -136,7 +136,8 @@ mastering-bash-scripting/
         │   └── experiments/
         └── 02-arrays/
             ├── README.md
-            └── scripts/
+            ├── scripts/
+            └── experiments/
 ```
 
 Each laboratory follows a standardized layout:

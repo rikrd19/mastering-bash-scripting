@@ -294,7 +294,7 @@ Observed behavior:
 Arrays — indexed, sparse, and associative (Laboratory 02):
 
 ```bash
-for script in modules/02-bash-fundamentals/02-arrays/scripts/*.sh; do
+for script in modules/02-bash-fundamentals/02-arrays/{scripts,experiments}/*.sh; do
     /opt/homebrew/bin/bash -n "$script"
 done
 
@@ -304,14 +304,24 @@ done
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/04-associative-arrays.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/05-associative-array-iteration.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/06-associative-array-operations.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/07-check-associative-array-keys.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/08-check-key-values.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/09-validate-required-keys.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/10-array-expansion.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/11-array-functions.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/experiments/01-associative-array-key-validation-pattern.sh
 ```
 
 Observed behavior:
 
-- All 6 scripts passed `bash -n` and executed with exit status `0` under GNU Bash 5.3.20.
+- All 12 scripts passed `bash -n` syntax validation under GNU Bash 5.3.20.
 - `01-indexed-arrays.sh` and `02-array-operations.sh` validated indexing, append (`+=`), update, and multi-index `unset` (final count `1`).
 - `03-sparse-arrays.sh` confirmed `unset 'APPLICATIONS[1]'` preserved remaining indexes `0 2 3` without re-indexing (`"${!APPLICATIONS[@]}"` and `"${!APPLICATIONS[*]}"`).
 - `04-associative-arrays.sh`, `05-associative-array-iteration.sh`, and `06-associative-array-operations.sh` validated `declare -A` creation, key iteration, entry updates, additions (`REPLICAS`), and key deletion (`REGION`).
+- `07-check-associative-array-keys.sh`, `08-check-key-values.sh`, and `09-validate-required-keys.sh` validated key existence (`-v`), empty-value detection (`-z`), and full required-key validation (`exit 0`).
+- `01-associative-array-key-validation-pattern.sh` detected the missing `REGION` key and empty `MAINTENANCE_WINDOW`, exiting with status `1`.
+- `10-array-expansion.sh` confirmed `"${SERVERS[@]}"` preserved 3 elements with internal spaces whereas `"${SERVERS[*]}"` joined them into 1 string using `$IFS` (`$' \t\n'`).
+- `11-array-functions.sh` reconstructed passed elements cleanly inside a function via `local -a applications=("$@")` (total `3`, `exit 0`).
 
 ## 2. Reference Commands
 
