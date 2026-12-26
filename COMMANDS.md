@@ -309,19 +309,26 @@ done
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/09-validate-required-keys.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/10-array-expansion.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/11-array-functions.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/12-array-functions-with-arguments.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/13-associative-array-functions.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/14-modify-associative-array-function.sh
+printf '2\n' | /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/15-deployment-configuration-manager.sh
+printf '9\n' | /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/15-deployment-configuration-manager.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/experiments/01-associative-array-key-validation-pattern.sh
 ```
 
 Observed behavior:
 
-- All 12 scripts passed `bash -n` syntax validation under GNU Bash 5.3.20.
+- All 16 scripts passed `bash -n` syntax validation under GNU Bash 5.3.20.
 - `01-indexed-arrays.sh` and `02-array-operations.sh` validated indexing, append (`+=`), update, and multi-index `unset` (final count `1`).
 - `03-sparse-arrays.sh` confirmed `unset 'APPLICATIONS[1]'` preserved remaining indexes `0 2 3` without re-indexing (`"${!APPLICATIONS[@]}"` and `"${!APPLICATIONS[*]}"`).
 - `04-associative-arrays.sh`, `05-associative-array-iteration.sh`, and `06-associative-array-operations.sh` validated `declare -A` creation, key iteration, entry updates, additions (`REPLICAS`), and key deletion (`REGION`).
 - `07-check-associative-array-keys.sh`, `08-check-key-values.sh`, and `09-validate-required-keys.sh` validated key existence (`-v`), empty-value detection (`-z`), and full required-key validation (`exit 0`).
 - `01-associative-array-key-validation-pattern.sh` detected the missing `REGION` key and empty `MAINTENANCE_WINDOW`, exiting with status `1`.
 - `10-array-expansion.sh` confirmed `"${SERVERS[@]}"` preserved 3 elements with internal spaces whereas `"${SERVERS[*]}"` joined them into 1 string using `$IFS` (`$' \t\n'`).
-- `11-array-functions.sh` reconstructed passed elements cleanly inside a function via `local -a applications=("$@")` (total `3`, `exit 0`).
+- `11-array-functions.sh` and `12-array-functions-with-arguments.sh` passed indexed arrays (and leading scalar args via `shift`) cleanly into functions using `local -a` (`exit 0`).
+- `13-associative-array-functions.sh` and `14-modify-associative-array-function.sh` read and mutated caller associative arrays via namerefs (`local -n`, updating `ENVIRONMENT` to `production` and `VERSION` to `3.0.0`, `exit 0`).
+- `15-deployment-configuration-manager.sh` selected `user-service` and passed validation on input `2` (`exit 0`), and rejected out-of-range input `9` with an error on `stderr` (`exit 1`).
 
 ## 2. Reference Commands
 

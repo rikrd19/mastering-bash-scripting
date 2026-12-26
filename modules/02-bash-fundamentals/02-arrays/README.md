@@ -20,7 +20,9 @@ By completing this laboratory, you will be able to:
 - Distinguish between **missing keys**, **defined-but-empty keys**, and **configured values** using `[[ -v "MAP[$key]" ]]` and `[[ -z ... ]]`.
 - Build reusable configuration validators that verify required keys before deployment.
 - Explain how `"${ARRAY[@]}"` vs. `"${ARRAY[*]}"` interacts with `IFS` when elements contain spaces.
-- Pass arrays safely to Bash functions and reconstruct them locally with `local -a`.
+- Pass indexed arrays and mixed scalar + array arguments to functions using `shift` and `local -a`.
+- Pass and mutate associative arrays by reference using Bash namerefs (`local -n`, GNU Bash 4.3+).
+- Build an interactive deployment configuration manager integrating indexed arrays, associative arrays, namerefs, and defensive input validation.
 
 ## 1. Indexed Arrays & Operations
 
@@ -122,24 +124,61 @@ When array elements contain spaces (e.g., `"web server 01"`):
 **Script:**
 - `scripts/10-array-expansion.sh`
 
-## 6. Passing Arrays to Functions
+## 6. Passing Indexed Arrays and Associative Arrays (`local -a` and `local -n`)
 
-Pass array elements using `"${APPLICATIONS[@]}"` and rebuild a local array inside the function using `local -a`:
+### Indexed arrays (`local -a` and `shift`)
+
+Pass array elements with `"${APPLICATIONS[@]}"` and rebuild a local array inside the function using `local -a`. When combining leading scalar parameters with an array, capture the scalar arguments first and call `shift` before reading `"$@"`:
 
 ```bash
-print_applications() {
+deploy_applications() {
+    local environment="$1"
+    shift
+
     local -a applications=("$@")
 
     for application in "${applications[@]}"; do
-        printf ' - %s\n' "$application"
+        printf 'Deploying %s to %s\n' "$application" "$environment"
     done
 }
 
-print_applications "${APPLICATIONS[@]}"
+deploy_applications "production" "${APPLICATIONS[@]}"
 ```
 
-**Script:**
+### Associative arrays by reference (`local -n` nameref)
+
+Associative arrays cannot be passed cleanly by value via `"$@"`. Instead, pass the **variable name** and bind a nameref (`local -n`, Bash 4.3+) inside the function to read or mutate the caller's map directly:
+
+```bash
+update_config() {
+    local config_name="$1"
+    local key="$2"
+    local value="$3"
+
+    local -n config_ref="$config_name"
+    config_ref["$key"]="$value"
+}
+
+update_config DEPLOYMENT_CONFIG ENVIRONMENT production
+```
+
+> [!WARNING]
+> **Nameref naming collision rule:** Never give the `local -n` variable the same name as the caller's array variable (for example, `local -n DEPLOYMENT_CONFIG="$1"` causes a circular nameref error). Always use a distinct reference name like `config_ref`.
+
+**Scripts:**
 - `scripts/11-array-functions.sh`
+- `scripts/12-array-functions-with-arguments.sh`
+- `scripts/13-associative-array-functions.sh`
+- `scripts/14-modify-associative-array-function.sh`
+
+## 7. Practical Project: Interactive Deployment Configuration Manager
+
+The capstone script `scripts/15-deployment-configuration-manager.sh` consolidates the entire laboratory:
+
+- Lists available services from an indexed array (`APPLICATIONS`).
+- Reads and validates user selection defensively (`^[1-9][0-9]*$` and bounds check against `${#APPLICATIONS[@]}`).
+- Updates, displays, and validates `DEPLOYMENT_CONFIG` using nameref helper functions (`update_config`, `show_configuration`, `validate_config`).
+- Verifies all required keys (`-v` and `-z`) before approving deployment.
 
 ## Laboratory Structure
 
@@ -157,19 +196,30 @@ print_applications "${APPLICATIONS[@]}"
 │   ├── 08-check-key-values.sh
 │   ├── 09-validate-required-keys.sh
 │   ├── 10-array-expansion.sh
-│   └── 11-array-functions.sh
+│   ├── 11-array-functions.sh
+│   ├── 12-array-functions-with-arguments.sh
+│   ├── 13-associative-array-functions.sh
+│   ├── 14-modify-associative-array-function.sh
+│   └── 15-deployment-configuration-manager.sh
 └── experiments/
     └── 01-associative-array-key-validation-pattern.sh
 ```
 
 ## Validation
 
-Run syntax checks across all 12 scripts with GNU Bash 5.x from the repository root:
+Run syntax checks across all 16 scripts with GNU Bash 5.x from the repository root:
 
 ```bash
 for script in modules/02-bash-fundamentals/02-arrays/{scripts,experiments}/*.sh; do
     /opt/homebrew/bin/bash -n "$script" && printf 'OK: %s\n' "$script"
 done
+```
+
+Test the interactive configuration manager non-interactively (valid and invalid input):
+
+```bash
+printf '2\n' | /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/15-deployment-configuration-manager.sh
+printf '9\n' | /opt/homebrew/bin/bash modules/02-bash-fundamentals/02-arrays/scripts/15-deployment-configuration-manager.sh
 ```
 
 ## Validation Checklist
@@ -181,5 +231,7 @@ done
 - [ ] Missing keys, empty keys, and configured values are distinguished safely with `[[ -v ... ]]` and `[[ -z ... ]]`.
 - [ ] Required-key validation rejects missing/empty entries cleanly.
 - [ ] `"${ARRAY[@]}"` vs. `"${ARRAY[*]}"` and `$IFS` behavior with spaces is verified.
-- [ ] Arrays are passed to functions and reconstructed locally with `local -a`.
-- [ ] All 12 scripts pass `bash -n` syntax validation.
+- [ ] Indexed arrays and mixed scalar + array arguments are passed to functions via `shift` and `local -a`.
+- [ ] Associative arrays are read and mutated safely inside functions using namerefs (`local -n`).
+- [ ] `15-deployment-configuration-manager.sh` validates user input (`exit 0` on valid selection, `exit 1` on out-of-range/invalid input).
+- [ ] All 16 scripts pass `bash -n` syntax validation.
