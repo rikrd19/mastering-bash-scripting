@@ -134,10 +134,13 @@ mastering-bash-scripting/
         │   ├── README.md
         │   ├── scripts/
         │   └── experiments/
-        └── 02-arrays/
+        ├── 02-arrays/
+        │   ├── README.md
+        │   ├── scripts/
+        │   └── experiments/
+        └── 03-conditional-statements/
             ├── README.md
-            ├── scripts/
-            └── experiments/
+            └── scripts/
 ```
 
 Each laboratory follows a standardized layout:

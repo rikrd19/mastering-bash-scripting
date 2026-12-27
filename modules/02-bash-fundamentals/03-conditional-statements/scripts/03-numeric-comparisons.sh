@@ -12,7 +12,7 @@ if [[ "$REPLICAS" -lt "$MIN_REPLICAS" ]]; then
     printf 'ERROR: Insufficient replicas.\n' >&2
     exit 1
 
-elif [[ "$REPLICAS" -ge "$MAX_REPLICAS" ]]; then
+elif [[ "$REPLICAS" -gt "$MAX_REPLICAS" ]]; then
     printf 'ERROR: Replica limit exceeded.\n' >&2
     exit 1
 

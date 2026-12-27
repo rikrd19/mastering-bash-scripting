@@ -61,7 +61,8 @@ Completed laboratories:
 Completed laboratories:
 
 - `01-loops-and-iteration`: `for`, C-style `for ((...))`, `while`, `until`, bounded polling, `break`/`continue`/`break 2`, safe globbing (`nullglob`, `dotglob`), and symlink-aware directory inspection.
-- `02-arrays`: indexed arrays, element operations (`+=`, mutation, quoted `unset`), sparse array index iteration (`"${!ARRAY[@]}"`), and associative arrays (`declare -A`, GNU Bash 4+).
+- `02-arrays`: indexed arrays, element operations (`+=`, mutation, quoted `unset`), sparse array index iteration (`"${!ARRAY[@]}"`), associative arrays (`declare -A`, GNU Bash 4+), key validation (`-v` vs. `-z`), `IFS` expansion, namerefs (`local -n`), and an interactive deployment configuration manager.
+- `03-conditional-statements`: `if/elif/else`, numeric and string comparisons, logical operators (`&&`, `||`, `!`), ERE regex matching (`=~`), `case` aliases/wildcards, and a defensive deployment environment CLI.
 
 Remaining work:
 

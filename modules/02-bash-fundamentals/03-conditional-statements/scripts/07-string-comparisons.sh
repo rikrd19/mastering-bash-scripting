@@ -6,7 +6,7 @@ APPLICATION="payment-api"
 ENVIRONMENT="production"
 VERSION=""
 
-printf 'Validating application configuration...\n\n'
+printf '\nValidating application configuration...\n\n'
 
 if [[ -n "$APPLICATION" ]]; then
     printf 'APPLICATION: configured (%s)\n' "$APPLICATION"

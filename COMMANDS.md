@@ -330,6 +330,39 @@ Observed behavior:
 - `13-associative-array-functions.sh` and `14-modify-associative-array-function.sh` read and mutated caller associative arrays via namerefs (`local -n`, updating `ENVIRONMENT` to `production` and `VERSION` to `3.0.0`, `exit 0`).
 - `15-deployment-configuration-manager.sh` selected `user-service` and passed validation on input `2` (`exit 0`), and rejected out-of-range input `9` with an error on `stderr` (`exit 1`).
 
+Conditional statements, regex validation, and `case` dispatch (Laboratory 03):
+
+```bash
+for script in modules/02-bash-fundamentals/03-conditional-statements/scripts/*.sh; do
+    /opt/homebrew/bin/bash -n "$script"
+done
+
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/01-if-else.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/02-if-elif-else.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/03-numeric-comparisons.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/04-logical-and.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/05-logical-or.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/06-logical-not.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/07-string-comparisons.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/08-regex-validation.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/09-case-environment.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/10-case-multiple-patterns.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/11-case-wildcards.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/12-deployment-environment-cli.sh prod
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/12-deployment-environment-cli.sh stg
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/12-deployment-environment-cli.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/03-conditional-statements/scripts/12-deployment-environment-cli.sh testing
+```
+
+Observed behavior:
+
+- All 12 scripts passed `bash -n` syntax validation under GNU Bash 5.3.20.
+- `01`–`03` validated `if/else`, `if/elif/else`, and numeric range bounds (`3` within `[2, 5]`, `exit 0`).
+- `04`–`06` validated `&&` (rejected `REPLICAS=1` under `production`, `exit 1`), `||` (authorized `eu-west-1`, `exit 0`), and `!` (`exit 0`).
+- `07`–`08` validated string tests (`-n`, `-z`, `==`, `!=`) and semantic-version ERE regex `^[0-9]+\.[0-9]+\.[0-9]+$` (`2.5.1`, `exit 0`).
+- `09`–`11` validated single-pattern `case` (`exit 0`), multi-pattern alias fallback on `testing` (`exit 1`), and wildcard glob matching (`exit 0`).
+- `12-deployment-environment-cli.sh` exited `0` for `prod` and `stg`, `2` when invoked with missing arguments, and `1` for unsupported environment `testing`.
+
 ## 2. Reference Commands
 
 The following commands are useful during future laboratories. They are

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ENVIRONMENT="staging"
-# ENVIRONMENT="proccess"     # Change the environment
+# ENVIRONMENT="process"     # Uncomment to test the fallback error branch
 
 if [[ "$ENVIRONMENT" == "development" ]]; then
     printf 'Development environment detected.\n'
