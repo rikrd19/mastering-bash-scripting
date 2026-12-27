@@ -138,7 +138,10 @@ mastering-bash-scripting/
         │   ├── README.md
         │   ├── scripts/
         │   └── experiments/
-        └── 03-conditional-statements/
+        ├── 03-conditional-statements/
+        │   ├── README.md
+        │   └── scripts/
+        └── 04-functions/
             ├── README.md
             └── scripts/
 ```
