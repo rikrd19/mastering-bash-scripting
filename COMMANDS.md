@@ -363,21 +363,40 @@ Observed behavior:
 - `09`–`11` validated single-pattern `case` (`exit 0`), multi-pattern alias fallback on `testing` (`exit 1`), and wildcard glob matching (`exit 0`).
 - `12-deployment-environment-cli.sh` exited `0` for `prod` and `stg`, `2` when invoked with missing arguments, and `1` for unsupported environment `testing`.
 
-Functions, scope, argument forwarding, and composition (Laboratory 04):
+Functions, scope, namerefs, composition, and reusable libraries (Laboratory 04):
 
 ```bash
 for script in modules/02-bash-fundamentals/04-functions/scripts/*.sh; do
-    /opt/homebrew/bin/bash -n "$script" && /opt/homebrew/bin/bash "$script"
+    /opt/homebrew/bin/bash -n "$script"
 done
+
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/15-function-command-substitution.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/16-function-output-and-exit-status.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/17-defensive-function-argument-validation.sh production
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/17-defensive-function-argument-validation.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/17-defensive-function-argument-validation.sh staging
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/18-functions-indexed-arrays.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/19-function-array-modification.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/20-function-array-nameref.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/21-function-array-nameref-operation.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/22-function-array-validation.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/23-function-composition-validation.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh production
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh testing
 ```
 
 Observed behavior:
 
-- All 14 scripts passed `bash -n` syntax validation and executed with exit status `0` under GNU Bash 5.3.20.
+- All 25 files in `04-functions/scripts/` passed `bash -n` syntax validation under GNU Bash 5.3.20.
 - `01`–`04` validated function declarations, positional argument count checks (`$#`), and returning exit status (`return 0`/`1`) vs. capturing `stdout` values (`/opt/app/production`).
 - `05`–`08` validated `local` isolation, global mutation, nested dynamic scoping (`staging`), and local variable shadowing (`testing` inside callee without altering `staging` or `development`).
 - `09`–`12` validated multi-argument validation, `"$@"` forwarding preserving `<staging environment>`, `"$@"` vs. `"$*"` expansion, and variadic batch deployment (`3` applications).
 - `13`–`14` validated multi-function composition (`validate_deployment` → `prepare_deployment` → `deploy_application`) and `stdout`/`stderr` stream separation with nounset-safe `${1:-}`.
+- `15`–`17` validated `$(...)` path generation, combined `if OUTPUT=$(...); then` status capture, and defensive argument validation reporting function exit statuses `0` (`production`), `2` (missing arg), and `1` (`staging`).
+- `18`–`21` contrasted local array copy (`local -a`, original count remained `2`) against nameref mutation (`local -n`, caller array grew from `2` to `3`).
+- `22`–`23` validated `declare -p` array existence checks, empty-element checks, regex naming validation, and composed validation-orchestration (`exit 0`).
+- `24-function-library-demo.sh` sourced `24-function-library.sh` via `BASH_SOURCE[0]` and exited `0` (`production`), `2` (missing arg), and `1` (`testing`).
 
 ## 2. Reference Commands
 
