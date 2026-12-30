@@ -141,10 +141,13 @@ mastering-bash-scripting/
         ├── 03-conditional-statements/
         │   ├── README.md
         │   └── scripts/
-        └── 04-functions/
+        ├── 04-functions/
+        │   ├── README.md
+        │   └── scripts/
+        │       └── libraries/
+        └── 05-parameter-expansions/
             ├── README.md
             └── scripts/
-                └── libraries/
 ```
 
 Each laboratory follows a standardized layout:

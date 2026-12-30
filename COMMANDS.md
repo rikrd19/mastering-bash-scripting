@@ -408,6 +408,29 @@ Observed behavior:
 - `27-library-namespace-demo.sh` loaded `27-library-a.sh` (`1.0.0`) and `27-library-b.sh` (`2.0.0`) without symbol collisions (`exit 0`).
 - `28-modular-application.sh` sourced `libraries/logging-library.sh` and `libraries/validation-library.sh` and exited `0` (`production`), `2` (missing arg), and `1` (`testing`).
 
+Parameter expansion (Laboratory 05):
+
+```bash
+for script in modules/02-bash-fundamentals/05-parameter-expansions/scripts/*.sh; do
+    /opt/homebrew/bin/bash -n "$script"
+done
+
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/01-default-values.sh
+REGION="" DEBUG=1 /opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/01-default-values.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/02-string-length.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/02-string-length.sh devops
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/03-substring-extraction.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/04-prefix-suffix-removal.sh
+```
+
+Observed behavior:
+
+- All 4 scripts passed `bash -n` syntax validation and executed with exit status `0` under GNU Bash 5.3.20.
+- `01-default-values.sh` confirmed `:-` vs. `-` (`REGION=""` stayed empty while unset fell back to `europe-west1`), `:=` assignment, and `:+` (`DEBUG=1` → `enabled`, unset → `disabled`).
+- `02-string-length.sh` measured variable lengths (`11`, `10`, `0`) and guarded `$1` safely (`0` without arg, `6` for `devops`).
+- `03-substring-extraction.sh` extracted positive slices (`payment`, `prod`, `2`) and negative offset `${APPLICATION: -3}` (`api`).
+- `04-prefix-suffix-removal.sh` validated `#`, `##`, `%`, `%%` extracting basename `payment-api.tar.gz` and extension `gz`.
+
 ## 2. Reference Commands
 
 The following commands are useful during future laboratories. They are
