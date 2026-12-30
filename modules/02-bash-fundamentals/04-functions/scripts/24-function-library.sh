@@ -27,4 +27,3 @@ validate_environment() {
             ;;
     esac
 }
-

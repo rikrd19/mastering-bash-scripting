@@ -8,7 +8,6 @@ source "$SCRIPT_DIR/24-function-library.sh"
 
 main() {
 
-    
     if [[ "$#" -ne 1 ]]; then
         print_error "Expected exactly one environment argument."
         return 2
@@ -20,9 +19,8 @@ main() {
         print_info "Deployment preparation completed."
     else
         print_error "Deployment preparation failed."
-        return 1
+        return 1             
     fi
 }
 
 main "$@"
-
