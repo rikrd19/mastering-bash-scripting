@@ -63,7 +63,7 @@ Completed laboratories:
 - `01-loops-and-iteration`: `for`, C-style `for ((...))`, `while`, `until`, bounded polling, `break`/`continue`/`break 2`, safe globbing (`nullglob`, `dotglob`), and symlink-aware directory inspection.
 - `02-arrays`: indexed arrays, element operations (`+=`, mutation, quoted `unset`), sparse array index iteration (`"${!ARRAY[@]}"`), associative arrays (`declare -A`, GNU Bash 4+), key validation (`-v` vs. `-z`), `IFS` expansion, namerefs (`local -n`), and an interactive deployment configuration manager.
 - `03-conditional-statements`: `if/elif/else`, numeric and string comparisons, logical operators (`&&`, `||`, `!`), ERE regex matching (`=~`), `case` aliases/wildcards, and a defensive deployment environment CLI.
-- `04-functions`: function declarations, argument validation, `return` vs. `stdout` (`$(...)`), `local`/global/nested dynamic scoping and shadowing, `"$@"` vs. `"$*"` forwarding, indexed arrays by value (`local -a`) vs. nameref (`local -n`), composed validation pipelines, and reusable sourced libraries (`BASH_SOURCE[0]`).
+- `04-functions`: function declarations, argument validation, `return` vs. `stdout` (`$(...)`), `local`/global/nested dynamic scoping and shadowing, `"$@"` vs. `"$*"` forwarding, indexed arrays by value (`local -a`) vs. nameref (`local -n`), composed validation pipelines, and modular sourced libraries (`BASH_SOURCE[0]`, execution guards, idempotent include guards, prefixed namespaces, and `scripts/libraries/`).
 
 Remaining work:
 

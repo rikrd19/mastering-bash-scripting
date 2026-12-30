@@ -363,10 +363,10 @@ Observed behavior:
 - `09`–`11` validated single-pattern `case` (`exit 0`), multi-pattern alias fallback on `testing` (`exit 1`), and wildcard glob matching (`exit 0`).
 - `12-deployment-environment-cli.sh` exited `0` for `prod` and `stg`, `2` when invoked with missing arguments, and `1` for unsupported environment `testing`.
 
-Functions, scope, namerefs, composition, and reusable libraries (Laboratory 04):
+Functions, scope, namerefs, composition, and modular libraries (Laboratory 04):
 
 ```bash
-for script in modules/02-bash-fundamentals/04-functions/scripts/*.sh; do
+for script in $(find modules/02-bash-fundamentals/04-functions -name "*.sh" | sort); do
     /opt/homebrew/bin/bash -n "$script"
 done
 
@@ -384,11 +384,17 @@ done
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh production
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/24-function-library-demo.sh testing
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/25-library-guard-demo.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/26-library-loading-test.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/27-library-namespace-demo.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/28-modular-application.sh production
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/28-modular-application.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/04-functions/scripts/28-modular-application.sh testing
 ```
 
 Observed behavior:
 
-- All 25 files in `04-functions/scripts/` passed `bash -n` syntax validation under GNU Bash 5.3.20.
+- All 34 files in `04-functions/` passed `bash -n` syntax validation under GNU Bash 5.3.20.
 - `01`–`04` validated function declarations, positional argument count checks (`$#`), and returning exit status (`return 0`/`1`) vs. capturing `stdout` values (`/opt/app/production`).
 - `05`–`08` validated `local` isolation, global mutation, nested dynamic scoping (`staging`), and local variable shadowing (`testing` inside callee without altering `staging` or `development`).
 - `09`–`12` validated multi-argument validation, `"$@"` forwarding preserving `<staging environment>`, `"$@"` vs. `"$*"` expansion, and variadic batch deployment (`3` applications).
@@ -397,6 +403,10 @@ Observed behavior:
 - `18`–`21` contrasted local array copy (`local -a`, original count remained `2`) against nameref mutation (`local -n`, caller array grew from `2` to `3`).
 - `22`–`23` validated `declare -p` array existence checks, empty-element checks, regex naming validation, and composed validation-orchestration (`exit 0`).
 - `24-function-library-demo.sh` sourced `24-function-library.sh` via `BASH_SOURCE[0]` and exited `0` (`production`), `2` (missing arg), and `1` (`testing`).
+- `25-library-guard-demo.sh` verified the `BASH_SOURCE[0] == $0` execution guard (`exit 0`).
+- `26-library-loading-test.sh` sourced `26-library-loading-demo.sh` three times and initialized the library only once via `LIBRARY_LOADED` (`exit 0`).
+- `27-library-namespace-demo.sh` loaded `27-library-a.sh` (`1.0.0`) and `27-library-b.sh` (`2.0.0`) without symbol collisions (`exit 0`).
+- `28-modular-application.sh` sourced `libraries/logging-library.sh` and `libraries/validation-library.sh` and exited `0` (`production`), `2` (missing arg), and `1` (`testing`).
 
 ## 2. Reference Commands
 

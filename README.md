@@ -144,6 +144,7 @@ mastering-bash-scripting/
         └── 04-functions/
             ├── README.md
             └── scripts/
+                └── libraries/
 ```
 
 Each laboratory follows a standardized layout:
