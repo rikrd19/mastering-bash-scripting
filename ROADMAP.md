@@ -64,7 +64,7 @@ Completed laboratories:
 - `02-arrays`: indexed arrays, element operations (`+=`, mutation, quoted `unset`), sparse array index iteration (`"${!ARRAY[@]}"`), associative arrays (`declare -A`, GNU Bash 4+), key validation (`-v` vs. `-z`), `IFS` expansion, namerefs (`local -n`), and an interactive deployment configuration manager.
 - `03-conditional-statements`: `if/elif/else`, numeric and string comparisons, logical operators (`&&`, `||`, `!`), ERE regex matching (`=~`), `case` aliases/wildcards, and a defensive deployment environment CLI.
 - `04-functions`: function declarations, argument validation, `return` vs. `stdout` (`$(...)`), `local`/global/nested dynamic scoping and shadowing, `"$@"` vs. `"$*"` forwarding, indexed arrays by value (`local -a`) vs. nameref (`local -n`), composed validation pipelines, and modular sourced libraries (`BASH_SOURCE[0]`, execution guards, idempotent include guards, prefixed namespaces, and `scripts/libraries/`).
-- `05-parameter-expansions` *(In Progress)*: default/alternative expansions (`:-`, `-`, `:=`, `:+`), string/argument length (`${#VAR}`), substring slicing (`${VAR:offset:len}`, `${VAR: -N}`), and prefix/suffix trimming (`#`, `##`, `%`, `%%`).
+- `05-parameter-expansions`: default, assigned, required, and alternate expansions (`:-`, `-`, `:=`, `:?`, `:+`, `+`), string/argument length (`${#VAR}`), substring slicing (`${VAR:offset:len}`, `${VAR: -N}`), prefix/suffix trimming (`#`, `##`, `%`, `%%`), string substitution (`/` vs. `//`), case modification (`^`, `^^`, `,`, `,,`), and guarded indirect expansion (`${!VAR}` with `[[ -v ]]`).
 
 Remaining work:
 

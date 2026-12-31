@@ -421,15 +421,30 @@ REGION="" DEBUG=1 /opt/homebrew/bin/bash modules/02-bash-fundamentals/05-paramet
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/02-string-length.sh devops
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/03-substring-extraction.sh
 /opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/04-prefix-suffix-removal.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/05-string-substitution.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/06-case-modification.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/07-pattern-case-modification.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/08-indirect-expansion.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/09-dynamic-configuration.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/10-safe-indirect-expansion.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/11-positional-parameter-expansion.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/12-unset-vs-empty-parameter.sh ""
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/13-required-positional-parameters.sh payment-api production
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/13-required-positional-parameters.sh
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/14-default-assignment.sh billing-api
+/opt/homebrew/bin/bash modules/02-bash-fundamentals/05-parameter-expansions/scripts/15-alternate-values.sh
 ```
 
 Observed behavior:
 
-- All 4 scripts passed `bash -n` syntax validation and executed with exit status `0` under GNU Bash 5.3.20.
+- All 15 scripts passed `bash -n` syntax validation under GNU Bash 5.3.20.
 - `01-default-values.sh` confirmed `:-` vs. `-` (`REGION=""` stayed empty while unset fell back to `europe-west1`), `:=` assignment, and `:+` (`DEBUG=1` → `enabled`, unset → `disabled`).
 - `02-string-length.sh` measured variable lengths (`11`, `10`, `0`) and guarded `$1` safely (`0` without arg, `6` for `devops`).
 - `03-substring-extraction.sh` extracted positive slices (`payment`, `prod`, `2`) and negative offset `${APPLICATION: -3}` (`api`).
 - `04-prefix-suffix-removal.sh` validated `#`, `##`, `%`, `%%` extracting basename `payment-api.tar.gz` and extension `gz`.
+- `05`–`07` validated single vs. global string substitution (`billing-api-payment` vs. `billing-api-billing`), full/first case conversion (`^`, `^^`, `,`, `,,`), and pattern-filtered case conversion (`Payment-aPi`, `PaYMENT-aPI-v2`).
+- `08`–`10` validated indirect expansion `${!VARIABLE_NAME}`, dynamic `${ENVIRONMENT^^}_URL` lookup (`https://staging.example.com`), and `[[ -v "$VARIABLE_NAME" ]]` existence guards.
+- `11`–`15` validated positional defaults, unset vs. empty `:-` vs. `-` (`""` stayed empty without colon), fail-fast `:?` (`exit 0` with valid args, `exit 1` with custom error when missing), `:=` default assignment, and `+` vs. `:+` across unset, empty, and populated states.
 
 ## 2. Reference Commands
 
